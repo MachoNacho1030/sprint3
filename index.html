@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GreenScreen • FSU Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brandline">
+      <div class="brand">
+        <span class="brand-mark">⚡︎</span> GreenScreen
+        <span class="brand-dot">FSU</span>
+      </div>
+      <div id="event-name" class="event-name"></div>
+    </div>
+
+    <div id="crumbs" class="crumbs" aria-live="polite"></div>
+
+    <div class="progress" aria-label="Step progress">
+      <div id="progress-track" class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+        <div id="progress-marks" class="progress-marks" aria-hidden="false"></div>
+      </div>
+      <div id="progress-legend" class="progress-legend" aria-hidden="false"></div>
+      <div id="progress-label" class="progress-label">Welcome</div>
+    </div>
+  </header>
+
+  <!-- Reusable On-Screen Keyboard -->
+  <dialog id="osk" class="keypad">
+    <div class="osk-head">
+      <div class="osk-title" id="osk-title">Enter Text</div>
+      <div class="osk-display" id="osk-display"></div>
+    </div>
+    <div class="osk-keys" id="osk-keys"></div>
+    <div class="osk-row">
+      <button class="ghost" data-act="clear">Clear</button>
+      <button class="ghost" data-act="backspace">⌫</button>
+      <button class="ghost" data-act="space">Space</button>
+      <button class="primary" data-act="ok">OK</button>
+    </div>
+  </dialog>
+
+  <main id="app">
+    <!-- Welcome -->
+
+<section id="screen-welcome" class="screen active">
+  <h1>Welcome to Greenscreen Photobooth</h1>
+  <p>FSU Homecoming</p>
+  <div class="press-to-start">Press Screen to Start</div>
+  <div class="tap-hint">Tap anywhere to continue</div>
+</section>
+
+    <!-- Backgrounds -->
+    <section id="screen-backgrounds" class="screen">
+      <div class="row justify-between" style="margin-top: 8px;">
+        <span class="muted small" id="bg-mode-hint">Single-tap a background to preview, then press “Use Photo(s)”.</span>
+        <button class="ghost toggle" id="btn-multi-toggle" aria-pressed="false">Multiple backgrounds: Off</button>
+      </div>
+
+      <div class="bg-layout">
+        <!-- Left: Preview -->
+        <aside class="preview-panel card">
+          <div class="preview-media">
+            <img id="bg-live-preview" alt="Selected background preview" />
+            <div class="preview-nav-row">
+              <button class="nav prev" id="bg-prev">◀</button>
+              <button class="nav next" id="bg-next">▶</button>
+            </div>
+          </div>
+          <div class="preview-meta">
+            <div class="p-title" id="bg-live-title">Nothing selected yet</div>
+            <div class="p-sub" id="bg-live-sub">Tap tiles on the right to add them</div>
+          </div>
+          <div class="row strong-actions">
+            <button class="ghost xl" id="btn-clear">Clear Selection</button>
+            <span class="sel-count" id="bg-sel-count">0 selected</span>
+          </div>
+          <div class="row" id="multi-actions">
+            <button class="primary xl" id="btn-bg-next" disabled data-next="screen-people">Use Photo(s)</button>
+          </div>
+        </aside>
+
+        <!-- Right: Scrollable Grid -->
+        <section class="bg-strip-wrap">
+          <div class="fade vtop"></div>
+          <div class="fade vbottom"></div>
+          <div id="bg-strip" class="bg-strip"></div>
+        </section>
+      </div>
+      <div class="row" style="margin-top:18px">
+        <button class="ghost" data-prev>Back</button>
+      </div>
+    </section>
+
+   <section id="screen-people" class="screen">
+  <h2>Your Information</h2>
+
+  <div class="info-card card">
+    <div class="info-grid">
+      <!-- LEFT: form -->
+      <div class="info-form">
+
+        <div class="form-row">
+          <label class="form-label" for="name-input">Name</label>
+          <div class="tap-input">
+            <input id="name-input" type="text" placeholder="Tap to enter your name" autocomplete="off" readonly />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Email Addresses (up to 3)</label>
+          <div class="email-rows">
+            <div class="tap-input"><input id="email-0" type="text" inputmode="email" placeholder="Email 1 (optional)" readonly /></div>
+            <div class="tap-input"><input id="email-1" type="text" inputmode="email" placeholder="Email 2 (optional)" readonly /></div>
+            <div class="tap-input"><input id="email-2" type="text" inputmode="email" placeholder="Email 3 (optional)" readonly /></div>
+          </div>
+        </div>
+
+        <div class="form-row people-row">
+          <label class="form-label">Number of People in Photo</label>
+          <div class="stepper big-stepper">
+            <button class="step" data-step="-1" aria-label="Decrease people">–</button>
+            <div class="value" id="people-value">1</div>
+            <button class="step" data-step="1" aria-label="Increase people">+</button>
+          </div>
+        </div>
+        <!-- SELFIE CAPTURE -->
+<!-- SELFIE (optional) -->
+<div class="field selfie-block">
+
+<div class="field selfie-block">
+  <label class="form-label">Selfie (optional)</label>
+  <div class="selfie-area">
+    <div class="selfie-preview">
+      <video id="selfie-video" autoplay playsinline></video>
+      <canvas id="selfie-canvas" class="hidden"></canvas>
+    </div>
+    <div class="selfie-actions">
+      <button class="primary"  id="btn-start-selfie">Start Camera</button>
+      <button class="secondary hidden" id="btn-capture-selfie">Capture</button>
+      <button class="ghost hidden"     id="btn-retake-selfie">Retake</button>
+      <div class="muted small">Selfie will appear on the Review screen.</div>
+    </div>
+  </div>
+</div>
+  
+</div>
+
+      </div>
+
+      <!-- RIGHT: helper panel -->
+      <aside class="info-help">
+        <div class="help-block">
+          <h3>Tips</h3>
+          <ul>
+            <li>Tap any field to use the on-screen keyboard.</li>
+            <li>Emails are optional—add up to three.</li>
+            <li>Use +/– to set the number of people.</li>
+            <li>Take a selfie so the camera man knows who you are!</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="nav-edges">
+    <button class="ghost big" data-prev>Back</button>
+    <button class="primary big" data-next="screen-prints">Next</button>
+  </div>
+</section>
+    </section>
+
+
+   <!-- Prints -->
+<section id="screen-prints" class="screen">
+  <h2>Prints</h2>
+
+  <!-- Dynamic prints grid will render here -->
+  <div id="prints-grid" class="prints-grid"></div>
+
+  <!-- Keep this section for the total + nav buttons -->
+  <div class="summary">
+    <p>Price per print: <strong>$<span id="price-per-print">2.00</span></strong></p>
+    <p>Total prints: <strong><span id="prints-value">0</span></strong></p>
+    <p>Order total: <strong id="order-total">$0.00</strong></p>
+  </div>
+
+  <div class="row" style="justify-content: space-between; margin-top: 1rem;">
+    <button class="ghost" data-prev="screen-people">Back</button>
+    <button class="primary" data-next="screen-payment" id="btn-print-next">Next</button>
+  </div>
+</section>
+
+    <!-- Payment -->
+    <section id="screen-payment" class="screen">
+      <h2>Payment</h2>
+      <div id="payment-cards" class="cards"></div>
+      <div class="total" id="order-total">$0.00</div>
+      <div class="row">
+        <button class="ghost" data-prev>Back</button>
+        <button class="primary" id="btn-payment-next" disabled data-next="screen-review">Next</button>
+      </div>
+    </section>
+
+<!-- Review -->
+<section id="screen-review" class="screen">
+  <h2>Review Your Session</h2>
+
+  <!-- Summary card -->
+  <div id="review" class="review card">
+    <!-- dynamically filled by JS -->
+  </div>
+
+  <!-- Selfie preview block -->
+  <div id="review-selfie-wrap" class="review-selfie card" style="display:none;">
+    <h3>Your Selfie</h3>
+    <img id="review-selfie" alt="Your selfie preview" />
+    <p class="muted small">If this doesn’t look right, go back to retake it.</p>
+  </div>
+
+  <!-- Bottom navigation -->
+  <div class="nav-edges">
+    <button class="ghost big" data-prev>Back</button>
+    <button class="primary big" id="btn-confirm" data-next="screen-final">Confirm</button>
+  </div>
+</section>
+
+    <!-- Selfie -->
+ 
+
+    <!-- Final -->
+    <section id="screen-final" class="screen">
+      <h2>All Set!</h2>
+      <div class="card center">
+        <p>Your receipt is printing.</p>
+        <p class="muted">Pick up prints at the counter. Emails arrive within 2 business days.</p>
+        <button class="primary" id="btn-print">Print Receipt</button>
+        <button class="ghost" id="btn-new">New Session</button>
+      </div>
+    </section>
+
+    <!-- Printable Receipt -->
+    <section id="printable" class="printable">
+      <div class="receipt customer">
+        <h1 id="r-event"></h1>
+        <h2>Customer Copy</h2>
+        <div class="grid2">
+          <div><strong>Name:</strong> <span id="r-name"></span></div>
+          <div><strong>Customer #:</strong> <span id="r-custnum"></span></div>
+          <div><strong>Date:</strong> <span id="r-date"></span></div>
+          <div><strong>Time:</strong> <span id="r-time"></span></div>
+          <div><strong>People:</strong> <span id="r-people"></span></div>
+          <div><strong>Backgrounds:</strong> <span id="r-bgs"></span></div>
+          <div><strong>Prints:</strong> <span id="r-prints"></span></div>
+          <div><strong>Payment:</strong> <span id="r-payment"></span></div>
+        </div>
+        <div class="stamps"><div>PAID</div><div>RECEIVED</div></div>
+        <div class="notes">
+          <p><strong>Pickup:</strong> Come back at the end of the night to pick up your prints.</p>
+          <p><strong>Questions?</strong> Call <span id="r-hotline"></span>.</p>
+        </div>
+      </div>
+
+      <div class="receipt operator">
+        <h2>Operator Copy</h2>
+        <div class="big">PHOTO # <span id="o-photonum"></span></div>
+        <div class="grid2">
+          <div><strong>Name:</strong> <span id="o-name"></span></div>
+          <div><strong>Delivery:</strong> <span id="o-delivery"></span></div>
+          <div><strong>Date:</strong> <span id="o-date"></span></div>
+          <div><strong>Time:</strong> <span id="o-time"></span></div>
+          <div><strong>People:</strong> <span id="o-people"></span></div>
+          <div><strong>Background IDs:</strong> <span id="o-bg"></span></div>
+          <div><strong># Prints:</strong> <span id="o-prints"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

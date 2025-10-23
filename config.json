@@ -1,0 +1,57 @@
+{
+  "event": {
+    "name": "Spring Gala 2025",
+    "language": "en"
+  },
+  "pricing": {
+    "mode": "paid",
+    "price_per_print": 2.0,
+    "min_charge": 0.0,
+    "tax_rate": 0.0
+  },
+  "payments": {
+    "allowed": ["cash", "check", "debit", "credit"]
+  },
+  "delivery": {
+    "allow_prints": true,
+    "allow_emails": false,
+    "max_prints": 10
+  },
+  "backgrounds": {
+    "theme": "FSU Logos & Campus",
+    "allow_custom": true,
+    "choices": [
+      { "id": 1, "title": "FSU Garnet Seal", "image": "https://picsum.photos/seed/fsu01/1024/682" },
+      { "id": 2, "title": "Spear Mark (Gold)", "image": "https://picsum.photos/seed/fsu02/1024/682" },
+      { "id": 3, "title": "Doak at Dusk", "image": "https://picsum.photos/seed/fsu03/1024/682" },
+      { "id": 4, "title": "Renegade & Chief", "image": "https://picsum.photos/seed/fsu04/1024/682" },
+      { "id": 5, "title": "Westcott Plaza", "image": "https://picsum.photos/seed/fsu05/1024/682" },
+      { "id": 6, "title": "Garnet Gradient", "image": "https://picsum.photos/seed/fsu06/1024/682" },
+      { "id": 7, "title": "Gold Gradient", "image": "https://picsum.photos/seed/fsu07/1024/682" },
+      { "id": 8, "title": "Gold Textures", "image": "https://picsum.photos/seed/fsu08/1024/682" },
+      { "id": 9, "title": "Garnet Fabric", "image": "https://picsum.photos/seed/fsu09/1024/682" },
+      { "id": 10, "title": "Campus Oaks", "image": "https://picsum.photos/seed/fsu10/1024/682" },
+      { "id": 11, "title": "Lights & Bokeh", "image": "https://picsum.photos/seed/fsu11/1024/682" },
+      { "id": 12, "title": "Abstract Marble", "image": "https://picsum.photos/seed/fsu12/1024/682" },
+      { "id": 13, "title": "Seminole Pattern", "image": "https://picsum.photos/seed/fsu13/1024/682" },
+      { "id": 14, "title": "Gold Skyline", "image": "https://picsum.photos/seed/fsu14/1024/682" },
+      { "id": 15, "title": "Garnet Waves", "image": "https://picsum.photos/seed/fsu15/1024/682" },
+      { "id": 16, "title": "FSU Monogram", "image": "https://picsum.photos/seed/fsu16/1024/682" },
+      { "id": 17, "title": "Sunset Garden", "image": "https://picsum.photos/seed/fsu17/1024/682" },
+      { "id": 18, "title": "City Night", "image": "https://picsum.photos/seed/fsu18/1024/682" },
+      { "id": 19, "title": "Cherry Blossoms", "image": "https://picsum.photos/seed/fsu19/1024/682" },
+      { "id": 20, "title": "Metallic Gold", "image": "https://picsum.photos/seed/fsu20/1024/682" }
+    ]
+  },
+  "identity": {
+    "require_selfie": false,
+    "qr_ticket": true
+  },
+  "limits": {
+    "max_people": 12
+  },
+  "support": {
+    "help_email": "support@example.com",
+    "hotline": "+1 (800) 555-0123"
+  }
+}
